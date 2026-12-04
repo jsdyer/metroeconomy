@@ -1,14 +1,16 @@
 # Metro Economy
 
-Compare the labour markets of two Canadian census metropolitan areas using seven indicators from Statistics Canada’s monthly Labour Force Survey. [Open Metro Economy](https://coolcode.ca/metroeconomy/).
+Compare the labour markets of two Canadian census metropolitan areas using seven published indicators and five calculations from Statistics Canada’s monthly Labour Force Survey. [Open Metro Economy](https://coolcode.ca/metroeconomy/).
 
 <!-- coolcode:guide -->
-Compare Halifax with Vancouver or Abbotsford–Mission. Pick a month to see how many people were working or looking for work and how their share of the labour force changed. Share the selected comparison or download the underlying monthly estimates.
+Compare Halifax with Vancouver or Abbotsford–Mission. Select employment minus population growth to see whether employment kept pace with the survey population aged 15 and older. Compare annual growth in employment, population and the labour force, or chart how many people were outside the labour force. Share a comparison or download its monthly values.
 <!-- /coolcode:guide -->
 
 [Browse employment statistics by metro area](https://coolcode.ca/metroeconomy/cities/). The offline Pages build writes a dated HTML result for each qualifying record and lists it in the project sitemap. New records are published with the next successful data build.
 
 ## Reading the figures
+
+CoolCode calculates the population outside the labour force by subtraction. Annual growth is 100 times the ratio to the same period a year earlier minus 100. The gap subtracts population growth from employment growth before rounding to one decimal place. Negative growth remains visible. Missing inputs and zero growth denominators yield unavailable results. A suppressed input propagates suppression. The chart CSV labels calculated values. The complete source CSV retains the seven original series. Calculations run locally on each refreshed snapshot. Changing inputs updates the share URL and fetches the selected public metro files. No account or local preferences are needed.
 
 Statistics Canada publishes seasonally adjusted three-month moving averages. The October estimate summarizes August through October. Consecutive estimates share two months. Year-over-year changes compare the selected period with the same ending month a year earlier.
 

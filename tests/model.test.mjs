@@ -20,3 +20,14 @@ test("interpretation distinguishes a percentage point from a percent",()=>{
   assert.equal(rateReading(6.3,6.3),"The unemployment rate held at 6.3%.");
   assert.equal(rateReading(5.4,null),"");
 });
+
+import {enrich} from "../web/model.mjs";
+test("derived series retain negative growth, suppressed inputs and missing baselines",()=>{
+  const data=enrich({"2024-01":[0,0,0,100,10,110,200],"2025-01":[0,0,0,90,20,110,220],
+    "2025-02":[0,0,0,"x",0,0,0],"2026-02":[0,0,0,1,0,1,2]});
+  assert.deepEqual(data["2025-01"].slice(7),[110,-10,0,10,-20]);
+  assert.deepEqual(data["2026-02"].slice(8),["x",null,null,"x"]);
+  assert.equal(data["2024-01"][8],null);
+  assert.equal(display(-20,11),"-20.0 pp");
+  assert.equal(change(-5,-10,8),"+5.0 pp");
+});

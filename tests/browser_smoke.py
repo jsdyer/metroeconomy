@@ -41,6 +41,10 @@ def main():
                     page.locator("#download").click()
                 assert "932" in captured.value.suggested_filename
                 assert page.locator("#history tr").count() == 60
+                page.locator(".measure").last.click()
+                assert page.locator("#metric").input_value() == "11"
+                assert "percentage points" in page.locator("#definition").inner_text()
+                assert "pp" in page.locator("#history tr").first.text_content()
                 assert page.get_by_text("Report an issue").count() == 1
                 page.screenshot(path=str(screenshots / "desktop.png"), full_page=True)
                 page.set_viewport_size({"width": 390, "height": 844})

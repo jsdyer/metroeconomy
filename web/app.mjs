@@ -1,4 +1,4 @@
-import {definitions, monthName, shift, display, change, monthRange, points, csvCell, rateReading} from "./model.mjs";
+import {derived, enrich, percent, rateUnit, definitions, monthName, shift, display, change, monthRange, points, csvCell, rateReading} from "./model.mjs";
 const byId = id => document.getElementById(id);
 const controlIds = ["left","right","month","lag","metric","span"];
 const params = new URLSearchParams(location.search);
@@ -22,7 +22,7 @@ async function fetchData(path) {
   return response.json();
 }
 async function records(code) {
-  if (!cache.has(code)) cache.set(code, fetchData(code).catch(error=>{cache.delete(code); throw error;}));
+  if (!cache.has(code)) cache.set(code, fetchData(code).then(enrich).catch(error=>{cache.delete(code); throw error;}));
   return cache.get(code);
 }
 function tableHead(labels) {
@@ -37,7 +37,20 @@ function metroCard(city, records, month, before) {
   table.createTHead().append(tableHead(["Indicator",monthName(month),"Change"]));
   const body=table.createTBody();
   for (const [metric,title] of edition.measures.entries()) {
+    if(metric===7) {
+      const group=element("th","Calculated from survey estimates");
+      group.colSpan=3; group.className="calculated"; body.insertRow().append(group);
+    }
     const row=body.insertRow(), label=element("th",title);
+    const button=element("button",title,"measure");
+    button.type="button"; button.title="Chart "+title;
+    button.setAttribute("aria-pressed",String(metric===Number(byId("metric").value)));
+    button.onclick=async()=>{
+      byId("metric").value=String(metric);
+      await render();
+      byId("trend-title").focus();
+    };
+    label.replaceChildren(button);
     label.scope="row"; row.append(label);
     const value=records[month]?.[metric];
     row.insertCell().textContent=display(value,metric);
@@ -62,18 +75,19 @@ function plot(months, series, metric) {
   const all=series.flat().filter(Number.isFinite);
   if(!all.length) return element("p","No published values for this selection.");
   const low=Math.min(...all), high=Math.max(...all);
-  const pad=Math.max((high-low)*.12,metric<3?.2:100);
-  const min=Math.max(0,low-pad), max=high+pad;
+  const pad=Math.max((high-low)*.12,rateUnit(metric)?.3:100);
+  const min=metric>=8 ? Math.min(0,low-pad) : Math.max(0,low-pad), max=metric>=8 ? Math.max(0,high+pad) : high+pad;
   const y=v=>bottom-(v-min)/(max-min)*(bottom-top);
   const x=i=>months.length === 1 ? (left+right)/2 : left+i/(months.length-1)*(right-left);
   const compact=new Intl.NumberFormat("en-CA",{notation:"compact",maximumFractionDigits:2});
   for(let i=0;i<=4;i++) {
     const v=min+(max-min)*i/4;
     chart.append(svg("line",{x1:left,x2:right,y1:y(v),y2:y(v),stroke:"#d6dfd9"}));
-    chart.append(svg("text",{x:left-9,y:y(v)+4,"text-anchor":"end",fill:"#435f64","font-size":15},metric<3?v.toFixed(1)+"%":compact.format(v)));
+    chart.append(svg("text",{x:left-9,y:y(v)+4,"text-anchor":"end",fill:"#435f64","font-size":15},rateUnit(metric)?display(v,metric):compact.format(v)));
   }
   chart.append(svg("text",{x:left,y:263,fill:"#435f64","font-size":15},monthName(months[0])));
   if(months.length>1) chart.append(svg("text",{x:right,y:263,fill:"#435f64","text-anchor":"end","font-size":15},monthName(months.at(-1))));
+  if(min<0 && max>=0) chart.append(svg("line",{x1:left,x2:right,y1:y(0),y2:y(0),stroke:"#53666a","stroke-width":1.6}));
   series.forEach((row,i)=>{
     const colour=i===0?"#116c68":"#a64826";
     chart.append(svg("path",{d:points(row,x,y),fill:"none",stroke:colour,"stroke-width":3,"stroke-dasharray":i?"7 4":"none"}));
@@ -113,7 +127,7 @@ async function render() {
   downloadRows=[["end_month","cma","geography","indicator","unit","value","source_status"]];
   months.forEach((m,i)=>pair.forEach((city,c)=>{
     const v=series[c][i];
-    downloadRows.push([m,city.id,city.name,edition.measures[metric],metric<3?"percent":"persons",Number.isFinite(v)?v:"",Number.isFinite(v)?"":v||"unavailable"]);
+    downloadRows.push([m,city.id,city.name,edition.measures[metric],percent(metric)?"percent":metric===11?"percentage points":"persons",Number.isFinite(v)?v:"",Number.isFinite(v)?(metric>=7?"calculated":""):v||"unavailable"]);
   }));
   byId("download").disabled=false;
 }
@@ -125,6 +139,7 @@ byId("download").addEventListener("click",()=>{
 });
 async function start() {
   edition=await fetchData("summary");
+  edition.measures.push(...derived);
   const cities=edition.metros.map(c=>[c.name+" · "+c.province,c.id]);
   choose("left",cities,"205");choose("right",cities,"933");
   choose("month",edition.months.slice().reverse().map(v=>[monthName(v),v]),edition.through);
