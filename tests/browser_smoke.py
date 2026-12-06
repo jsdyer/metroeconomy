@@ -50,6 +50,14 @@ def main():
                 page.set_viewport_size({"width": 390, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
+                page.set_viewport_size({"width":320,"height":800})
+                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/cities/933/")
+                assert page.locator(".bars i").count() == page.locator("#monthly tbody tr").count()
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.select_option("#right","932")
+                page.locator(".compare button").click()
+                page.locator("#cards h3").filter(has_text="Abbotsford-Mission").wait_for()
+                assert page.locator("#left").input_value()=="933"
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: project subpath, city and month change, indicator, sharing, CSV and mobile layout")

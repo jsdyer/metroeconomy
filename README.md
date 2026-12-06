@@ -35,3 +35,5 @@ This is an interim mitigation, not a scheduling guarantee: GitHub does not docum
 <!-- /schedule-reliability -->
 
 Source requests are bounded by time and size. If the primary HTTPS client has a transport error or a 403/429/server response, the collector tries the same public URL with curl (installed on GitHub runners; optional locally). TLS verification remains enabled. A successful download and the existing data validation must both pass before a successful check is recorded. If both fail, the previous publication keeps its original dates.
+
+Metro profiles derive the latest rate, year-over-year percentage-point change and 13-period chart from the same published edition as the comparison. Suppressed or missing observations have no bar and retain their labels in the monthly table. Selecting another metro carries both cities and the ending month into the explorer.

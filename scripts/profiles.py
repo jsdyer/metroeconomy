@@ -1,7 +1,7 @@
 """Publish Statistics Canada labour market results for each census metropolitan area."""
 from html import escape
 import json
-from urllib.parse import urlencode
+from datetime import datetime
 from result_pages import link, publish, table
 
 
@@ -9,6 +9,39 @@ def figure(value, index):
     if not isinstance(value, (int, float)):
         return "Suppressed" if value == "x" else "Unavailable"
     return f"{value:.1f}%" if index < 3 else f"{value:,}"
+
+
+def comparison(metros, code, month, name):
+    preferred = "205" if code == "933" else "933"
+    choices = []
+    for city in sorted(metros, key=lambda m: m["name"]):
+        if city["id"] == code:
+            continue
+        selected = ' selected' if city["id"] == preferred else ''
+        choices.append(f'<option value="{escape(city["id"])}"{selected}>{escape(city["name"])}</option>')
+    if not choices:
+        return ''
+    return (f'<form action="../../" class="compare"><input type="hidden" name="left" value="{escape(code)}">'
+            f'<input type="hidden" name="month" value="{escape(month)}">'
+            f'<label for="right">Compare {escape(name)} with</label>'
+            f'<select id="right" name="right">{"".join(choices)}</select>'
+            '<button>Compare metro areas</button></form>')
+
+
+def trend(series, months):
+    # Keep suppressed observations visible as gaps, including at either endpoint.
+    recent = list(reversed(months[:13]))
+    peak = max([series[m][0] for m in recent if isinstance(series[m][0], (float, int))] + [1])
+    bars = []
+    for month in recent:
+        rate = series[month][0]
+        height = rate * 100 / peak if isinstance(rate, (float, int)) else 0
+        bars.append(f'<span><i style="height:{height:.3f}%"></i></span>')
+    return ('<figure><figcaption>Unemployment rate by period ending month</figcaption>'
+            '<div class="bars" aria-hidden="true">' + ''.join(bars) + '</div>'
+            f'<div class="ends"><span>{escape(recent[0])}</span><span>{escape(recent[-1])}</span></div>'
+            f'<small>Scale from 0 to {peak:.1f}%. Each bar covers three months. '
+            '<a href="#monthly">Read the monthly values</a>.</small></figure>')
 
 
 def publish_profiles(stage, tool):
@@ -27,18 +60,26 @@ def publish_profiles(stage, tool):
         latest = series[month]
         previous = series.get(past, [None] * len(measures))
         title = f"{name} unemployment rate and employment statistics"
-        intro = (f"Labour Force Survey estimates for the {name} metropolitan area in {metro['province']}, "
-                 f"for the three months ending {month}.")
+        ending = datetime.strptime(month, "%Y-%m").strftime("%B %Y")
+        intro = f"Labour Force Survey estimates for the {name} metropolitan area in {metro['province']} cover the three months ending {ending}."
         if isinstance(latest[0], (int, float)):
-            intro += f" The unemployment rate was {figure(latest[0], 0)}."
+            intro = (f"The {name} metro unemployment rate was {figure(latest[0], 0)} "
+                     f"for the three months ending {ending}, seasonally adjusted.")
+            if isinstance(previous[0], (int, float)):
+                delta = round(latest[0] - previous[0], 1)
+                if delta:
+                    direction = 'higher' if delta > 0 else 'lower'
+                    unit = 'point' if abs(delta) == 1 else 'points'
+                    intro += f" That was {abs(delta):.1f} percentage {unit} {direction} than a year earlier."
+                else:
+                    intro += " The published rate was the same a year earlier."
         rows = [(label, figure(latest[i], i), figure(previous[i], i)) for i, label in enumerate(measures)]
-        body = table("Seasonally adjusted three-month averages", ["Indicator", month, past], rows)
-        rows = [(m, figure(series[m][0], 0), figure(series[m][3], 3)) for m in months[:12]]
-        body += table("Recent labour market history", ["Period ending", "Unemployment rate", "Employed people"], rows)
-        query = urlencode({"left": code, "right": "205" if code == "933" else "933", "month": month})
-        body += '<p>' + link(tool["url"] + "?" + query, "Compare this metro area with another city") + '</p>'
+        body = comparison(edition["metros"], code, month, name) + trend(series, months)
+        body += table("Seasonally adjusted three-month averages", ["Indicator", month, past], rows)
+        rows = [(m, figure(series[m][0], 0), figure(series[m][3], 3)) for m in months[:13]]
+        body += '<section id="monthly">' + table("Recent labour market history", ["Period ending", "Unemployment rate", "Employed people"], rows) + '</section>'
         body += (f'<h2>Reading these estimates</h2><p>The geography covers the full census metropolitan area. '
-                 f'Consecutive estimates share two months. Counts are people and the rate uses the labour force as its denominator. '
+                 f'Consecutive estimates share two months. The survey population is aged 15 and older. The unemployment rate divides the number unemployed by the labour force. '
                  f'The source can revise earlier estimates. Snapshot retrieved {escape(edition["retrieved"])}.</p>')
         if metro.get("smallSample"):
             body += '<p>Statistics Canada flags greater sampling variability for this area before September 2025.</p>'
