@@ -1,0 +1,6 @@
+header{background:#1a3040;border-bottom:4px solid #b8e773;padding-block:.9rem 1.1rem}
+header nav{margin-bottom:.8rem;flex-wrap:wrap}header h1{font-size:clamp(1.9rem,4.6vw,3.35rem);letter-spacing:-.035em}
+header h1+p{color:#ffcf81;font-weight:650;margin-top:.45rem}
+.lead{font-size:1rem;margin:.35rem 0}.edition{color:#e1edee}
+main section:first-of-type{margin-top:1rem}.controls select{width:100%;min-height:44px}
+@media(max-width:35rem){.controls{grid-template-columns:1fr;gap:.5rem}}
