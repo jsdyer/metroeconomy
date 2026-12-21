@@ -75,3 +75,13 @@ export function enrich(rows) {
     return [m,[...row,outside,...rates.map(n=>Number.isFinite(n)?round(n):n),gap]];
   }));
 }
+
+// Inspect an exact saved period only while it is inside the visible window.
+export function periodIndex(months, requested) {
+  const index = months.indexOf(requested);
+  return index < 0 ? months.length - 1 : index;
+}
+
+export function nearestIndex(fraction, count) {
+  return Math.round(Math.min(1, Math.max(0, fraction)) * (count - 1));
+}

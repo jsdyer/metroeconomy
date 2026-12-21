@@ -8,6 +8,12 @@ Compare Halifax with Vancouver or Abbotsford–Mission. Select employment minus 
 
 [Browse employment statistics by metro area](https://coolcode.ca/metroeconomy/cities/). The offline Pages build writes a dated HTML result for each qualifying record and lists it in the project sitemap. New records are published with the next successful data build.
 
+## Inspecting a month
+
+Select a pair of metro areas, an indicator and a history length. Tap the chart, drag the slider or use the month arrows to compare both estimates for any period in view. The gap subtracts the second metro from the first, in people or percentage points. A missing or suppressed estimate leaves the difference unavailable. **Show this row** opens the corresponding entry in the monthly table.
+
+The comparison link includes the inspected month as `at=YYYY-MM` when it differs from the end of the chart. Older links still open on the last month of the selected window. Changing the period ending resets the slider to that month. Inspecting an earlier point leaves the full download and the tables under **All indicators** at the original period ending.
+
 ## Reading the figures
 
 CoolCode calculates the population outside the labour force by subtraction. Annual growth is 100 times the ratio to the same period a year earlier minus 100. The gap subtracts population growth from employment growth before rounding to one decimal place. Negative growth remains visible. Missing inputs and zero growth denominators yield unavailable results. A suppressed input propagates suppression. The chart CSV labels calculated values. The complete source CSV retains the seven original series. Calculations run locally on each refreshed snapshot. Changing inputs updates the share URL and fetches the selected public metro files. No account or local preferences are needed.

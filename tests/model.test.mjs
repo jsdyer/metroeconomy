@@ -31,3 +31,15 @@ test("derived series retain negative growth, suppressed inputs and missing basel
   assert.equal(display(-20,11),"-20.0 pp");
   assert.equal(change(-5,-10,8),"+5.0 pp");
 });
+
+import {nearestIndex,periodIndex} from "../web/model.mjs";
+test("inspection follows the selected window and clamps to its first or last month",()=>{
+  const months=["2025-08","2025-09","2025-10"];
+  assert.equal(periodIndex(months,"2025-09"),1);
+  assert.equal(periodIndex(months,"2025-07"),2);
+  assert.equal(periodIndex(months,null),2);
+  assert.equal(nearestIndex(-0.2,months.length),0);
+  assert.equal(nearestIndex(0.46,months.length),1);
+  assert.equal(nearestIndex(1.2,months.length),2);
+  assert.equal(nearestIndex(0.8,1),0);
+});

@@ -3,22 +3,105 @@
 <title>Compare Canadian city employment and unemployment rates · CoolCode</title><meta name="description" content="{{DESCRIPTION}}">
 <link rel="canonical" href="https://coolcode.ca/metroeconomy/"><link rel="stylesheet" href="./style.css"><link rel="icon" href="./metro.svg">
 <script type="application/ld+json">{{DATASET_JSON}}</script>{{VISIT_COUNTER}}
-</head><body data-tool="{{TOOL_ID}}"><header><nav><a href="https://coolcode.ca/">CoolCode</a><span>/ Canadian public data</span></nav>
-<h1>Compare Canadian city employment and unemployment rates</h1><p>{{TITLE}}</p><p class="lead">How is the job market changing where you live? Compare two Canadian metro areas using Statistics Canada’s Labour Force Survey.</p>
-<p class="edition">{{EDITION}}</p></header>
-<main>
-<p><a href="./cities/">Browse employment statistics by metro area</a></p>
-<section aria-labelledby="comparison"><h2 id="comparison">Compare labour markets</h2>
-<div class="controls"><label>First metro<select id="left"></select></label><label>Second metro<select id="right"></select></label><label>Period ending<select id="month"></select></label><label>Compare change with<select id="lag"><option value="12">A year earlier</option><option value="1">A month earlier</option></select></label></div>
-<p id="status" role="status">Loading the saved Statistics Canada estimates…</p><noscript>Turn on JavaScript for the comparison or download the complete CSV below.</noscript>
-<p>Is employment keeping up with population growth? Select <strong>Employment minus population growth</strong> in either table to chart the gap. Select any indicator to compare its history.</p>
-<div class="cards" id="cards"></div>
+</head><body data-tool="{{TOOL_ID}}"><main><header>
+<nav><a href="https://coolcode.ca/">CoolCode</a><a href="./cities/">Metro profiles</a></nav>
+<h1>{{TITLE}}</h1>
+<p class="lead">Compare Canadian metro job markets with Statistics Canada’s Labour Force Survey.</p>
+<svg class="skyline" viewBox="0 0 500 325" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="offices" width="12" height="13" patternUnits="userSpaceOnUse">
+      <path fill="#f8e9bb" d="M2 3h7v5H2z"/>
+    </pattern>
+    <pattern id="louvers" width="6" height="12" patternUnits="userSpaceOnUse">
+      <path fill="#113546" d="M0 0h6v4H0z"/>
+    </pattern>
+    <g id="car">
+      <path fill="#f9efcd" d="M0 0h77v25H0z"/>
+      <path fill="#ff875b" d="M0 17h77v6H0z"/>
+      <path fill="#102f40" d="M3 4h11v10H3zm14 0h11v10H17zm14 0h14v19H31zm17 0h11v10H48zm14 0h11v10H62z"/>
+      <path stroke="#f9efcd" d="M38 4v20"/>
+    </g>
+  </defs>
+  <!-- A harbour, office towers and an elevated commuter line -->
+  <circle cx="317" cy="142" r="114" fill="#ffbd60"/>
+  <path fill="#ff8857" d="M203 145h228a114 114 0 0 1-228 0"/>
+  <path stroke="#ffbd60" stroke-width="6" d="M203 161h228m-218 17h208"/>
+  <path fill="none" stroke="#f4dfba" stroke-width="2.5" stroke-linecap="round" d="M69 91h57m-44-7h23m110-12h46m129-35h62m-42-8h20m-40 61h85"/>
+  <path fill="#235668" d="M0 238l102-77 30 10 82-63 114 103 44-31 88-69 40 34v148H0z"/>
+  <path fill="#429092" d="M14 243v-43h22v-34h27v44h28v-71h40v70h36V103h31v59h50v-18h28v60h52v-38h19v-34h23v81h57v-38h19v-17h23v36h24v53z"/>
+  <path fill="#a6dfcb" d="M169 108h27v37h-27zM99 146h24v47H99z"/>
+  <path fill="url(#louvers)" d="M168 108h29v37h-29zm-71 38h28v47H97z"/>
+  <path stroke="#62bfb4" stroke-width="3" d="M145 133V67m229 172V66m-56 12h129m-126 0 53-11 63 11"/>
+  <path stroke="#62bfb4" stroke-width="1.5" fill="none" d="M333 78v25q0 5-5 1m39 55 13-16-13-16 13-16-13-16 13-16v92"/>
+  <path fill="#143649" d="M62 235v-52h49v-60l41-15v127h17v-74h51V88h9V73h9V58h19v15h9v15h9v147h16v-53h72v53h42v-86h42v116z"/>
+  <path fill="#85d6bf" d="M111 123l29-10v119h-29zm116-28h31v136h-31zm-54 73h30v58h-30zm238-14h23v76h-23z"/>
+  <path fill="url(#louvers)" d="M111 123l29-10v119h-29zm62 45h30v58h-30z"/>
+  <path fill="url(#offices)" d="M61 188h45v49H61zm167-94h31v132h-31zm68 93h52v42h-52zm115-34h24v75h-24z"/>
+  <path fill="#123447" d="M236 94h5v137h-5zm12 0h5v137h-5zm166 60h4v76h-4zm12 0h4v76h-4z"/>
+  <path fill="#ed7954" d="M277 216v-57h34v-30h31v87zM155 245v-45h40v45z"/>
+  <path fill="url(#offices)" d="M280 164h28v48h-28zm34-30h26v78h-26zm-156 72h33v37h-33z"/>
+  <path fill="#0d2b3a" d="M3 264v-12h42v-18h66v21h54v-24h72v-14h34v35h29v-17h92v35h48v-36h60v57H0z"/>
+  <g transform="translate(24 254) rotate(-5)">
+    <path fill="#f9efcd" d="M4 25Q24 0 52 0h40v25z"/>
+    <path fill="#102f40" d="M17 16Q32 3 52 4h6L45 16zm44-12h12v10H61zm15 0h12v10H76z"/>
+    <path fill="#ff875b" d="M10 18h82v5H5z"/>
+    <use href="#car" x="95"/><use href="#car" x="175"/><use href="#car" x="255"/>
+    <use href="#car" x="335"/><use href="#car" x="415"/>
+    <path fill="#71c7ba" d="M-24 27h510v4H-24z"/>
+    <path fill="#0b2331" d="M-24 31h510v10H-24z"/>
+  </g>
+  <path stroke="#0b2331" stroke-width="17" d="M64 285v40m133-53v53m133-65v65m133-78v78"/>
+  <path stroke="#56a7a9" stroke-width="3" d="M0 301h49m42 0h78m-48 9h53m47-13h73m-36 14h56m58-14h65m-88 11h60m58-12h33"/>
+</svg>
+<section class="pick" aria-labelledby="comparison">
+  <h2 id="comparison">Compare labour markets</h2>
+  <div class="controls">
+    <label><span><i class="key"></i>First metro</span><select id="left"></select></label>
+    <label><span><i class="key second"></i>Second metro</span><select id="right"></select></label>
+    <label>Period ending<select id="month"></select></label>
+    <label>Compare change with<select id="lag"><option value="12">A year earlier</option><option value="1">A month earlier</option></select></label>
+  </div>
+  <p id="status" role="status">Loading the saved Statistics Canada estimates…</p>
+  <noscript>Turn on JavaScript for the comparison or download the complete CSV below.</noscript>
 </section>
-<section class="panel" aria-labelledby="trend-title"><div class="toolbar"><h2 id="trend-title" tabindex="-1">Compare the trend</h2><label>Indicator<select id="metric"></select></label><label>History<select id="span"><option value="60">Last 5 years</option><option value="24">Last 2 years</option><option value="0">All available years</option></select></label></div>
-<p id="definition"></p><div id="legend"></div><div id="chart"></div>
-<details><summary>Monthly values behind the chart</summary><div class="scroll"><table><thead id="labels"></thead><tbody id="history"></tbody></table></div></details></section>
+<p class="edition">{{EDITION}}</p>
+</header>
+<div class="workspace">
+<section class="panel" aria-labelledby="trend-title">
+  <div class="toolbar">
+    <h2 id="trend-title" tabindex="-1">Monthly trend</h2>
+    <label>Indicator<select id="metric"></select></label>
+    <label>History<select id="span"><option value="60">Last 5 years</option><option value="24">Last 2 years</option><option value="0">All available years</option></select></label>
+  </div>
+  <p id="definition"></p>
+  <div id="inspect" hidden>
+    <div class="ticker" aria-live="polite" aria-atomic="true">
+      <div class="period">Period ending<strong id="period"></strong></div>
+      <div id="legend"></div>
+      <div class="gap">First minus second<strong id="gap"></strong></div>
+    </div>
+    <div id="chart"></div>
+    <div class="timeline">
+      <button type="button" id="prev" aria-label="Previous month">←</button>
+      <input id="cursor" type="range" min="0" step="1" aria-label="Inspect period ending">
+      <button type="button" id="next" aria-label="Next month">→</button>
+    </div>
+    <p class="hint">Select a point on the chart or move the slider to compare three-month averages. <button type="button" id="view-row">Show this row</button></p>
+  </div>
+  <details id="values"><summary>Monthly values behind the chart</summary><div class="scroll"><table><thead id="labels"></thead><tbody id="history"></tbody></table></div>
+    <p id="source-keys"></p>
+    <a href="https://doi.org/10.25318/1410045901-eng">Statistics Canada · Table 14-10-0459-01</a>
+  </details>
+  <div class="actions"><a id="share" href="./">Link to this comparison</a><button id="download" type="button" disabled>Download this chart (.csv)</button><a href="#indicators">All indicators ↓</a></div>
+</section>
+<section aria-labelledby="indicators">
+  <h2 id="indicators">All indicators</h2>
+  <p id="baseline"></p>
+  <p>Is employment keeping up with population growth? Select <strong>Employment minus population growth</strong> in either table to chart the gap. Select any indicator to compare its history.</p>
+  <div class="cards" id="cards"></div>
+</section>
 <section aria-labelledby="read"><h2 id="read">Reading the comparison</h2>
 <p>CoolCode calculates five additional indicators from rounded survey counts. Annual growth always compares with a year earlier. The change column shows how the indicator itself changed over your chosen interval. The growth gap uses unrounded rates, so displayed figures may differ slightly. Use the chart download for calculated series.</p><p>Each month averages the survey estimates for that month and the two before it. Consecutive points share two months. A year-over-year comparison uses the same three months one year earlier.</p><p>These are seasonally adjusted estimates for a metropolitan area, including its surrounding communities. Small changes can reflect sampling variability. Statistics Canada can revise earlier estimates.</p>
-<div class="actions"><a id="share" href="./">Link to this comparison</a><button id="download" type="button" disabled>Download this chart (.csv)</button><a href="./data/metro-economy.csv">Download seven source indicators (.csv)</a></div>
-</section></main><footer><a href="https://doi.org/10.25318/1410045901-eng">Statistics Canada · Table 14-10-0459-01</a><a href="https://www.statcan.gc.ca/en/reference/licence">Statistics Canada Open Licence</a><a href="{{SOURCE_URL}}">Source code</a>{{ISSUE_LINK}}</footer>
+<div class="actions"><a href="./data/metro-economy.csv">Download seven source indicators (.csv)</a></div>
+</section></div></main><footer><a href="https://doi.org/10.25318/1410045901-eng">Statistics Canada · Table 14-10-0459-01</a><a href="https://www.statcan.gc.ca/en/reference/licence">Statistics Canada Open Licence</a><a href="{{SOURCE_URL}}">Source code</a>{{ISSUE_LINK}}</footer>
 <script type="module" src="./app.mjs"></script></body></html>

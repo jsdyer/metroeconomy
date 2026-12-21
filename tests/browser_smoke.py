@@ -37,6 +37,19 @@ def main():
                 page.locator("#cards h3").filter(has_text="Abbotsford-Mission").wait_for()
                 page.wait_for_function("document.querySelector('#definition').textContent.includes('employed people')")
                 assert "month=2025-10" in page.locator("#share").get_attribute("href")
+                page.locator("#prev").click()
+                assert "at=2025-09" in page.locator("#share").get_attribute("href")
+                assert page.locator("#month").input_value() == "2025-10"
+                page.reload()
+                page.locator("#legend strong").first.wait_for()
+                assert page.locator("#cursor").input_value() == "58"
+                page.locator("#view-row").click()
+                current = page.locator('#history [aria-current="true"]')
+                assert current.locator("td").all_text_contents() == page.locator("#legend strong").all_text_contents()
+                assert current.locator("th").inner_text() == page.locator("#period").inner_text()
+                page.locator("#cursor").press("End")
+                assert "at=" not in page.locator("#share").get_attribute("href")
+                assert page.locator("#next").is_disabled()
                 with page.expect_download() as captured:
                     page.locator("#download").click()
                 assert "932" in captured.value.suggested_filename
@@ -50,6 +63,10 @@ def main():
                 page.set_viewport_size({"width": 390, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
+                page.select_option("#month", "2011-01")
+                assert page.locator("#cursor").is_disabled()
+                assert page.locator("#gap").inner_text() == "Unavailable"
+                assert page.locator("#chart svg").count() == 0
                 page.set_viewport_size({"width":320,"height":800})
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/cities/933/")
                 assert page.locator(".bars i").count() == page.locator("#monthly tbody tr").count()
