@@ -24,6 +24,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python3 scripts/collect.py
+      - name: Check summer student series
+        run: python3 scripts/summer.py
       - run: python3 scripts/build.py
       - name: Save and publish a changed snapshot
         env:

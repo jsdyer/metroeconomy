@@ -1,0 +1,7 @@
+{
+ "zip":"https://www150.statcan.gc.ca/n1/tbl/csv/14100286-eng.zip",
+ "table":"https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410028603",
+ "start":1977,
+ "defaults":["Canada","Returning students","New Brunswick","Returning students"],
+ "months":["05","06","07","08"]
+}

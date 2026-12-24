@@ -169,3 +169,9 @@ details {padding:.7rem 0;border-block:1px solid var(--line)}
   .controls label {font-size:.79rem}
   #status,#baseline {font-size:.84rem}
 }
+
+header nav{flex-wrap:wrap}
+.summer-prompt{padding:20px 24px;background:#fce8be;border-left:6px solid #d97739;border-radius:8px}
+.summer-prompt p{margin:6px 0 10px}
+.summer-prompt a{font-weight:680}
+@media(max-width:465px){header nav{gap:.55rem;font-size:.8rem}header nav a+a{padding-left:.55rem}}

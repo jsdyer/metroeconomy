@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build a browser tool using Python's standard library; no network required."""
 from distribution import publish_dataset
+from xml.etree import ElementTree as ET
 from profiles import publish_profiles
 from html import escape
 import json
@@ -99,6 +100,29 @@ def build(root=ROOT):
         if re.search(r"\{\{[A-Z_]+\}\}", page):
             raise ValueError("Unresolved template placeholder in web/index.html")
         publish_profiles(stage, tool)
+        archive = json.loads((stage / "data/summer.json").read_text())
+        for saved in archive["editions"]:
+            file = saved["file"]
+            if not re.fullmatch(r"summer/[0-9a-f]{20}\.json", file) or not (stage / "data" / file).is_file():
+                raise ValueError("Missing summer edition")
+        last = archive["editions"][-1]
+        route = stage / "summer/index.html"
+        source = {"@context":"https://schema.org","@type":"Dataset",
+                  "name":"Labour force characteristics by province and type of student during summer months",
+                  "description":"Unadjusted May through August rates for people aged 15 to 24.",
+                  "identifier":"14-10-0286-03","url":archive["table"],
+                  "creator":{"@type":"Organization","name":"Statistics Canada"},
+                  "temporalCoverage":last["start"]+"/"+last["through"], "spatialCoverage":"Canada"}
+        tag = '<script type="application/ld+json">'+json.dumps(source).replace("<","\\u003c")+'</script>'
+        route.write_text(route.read_text().replace("</head>", tag+"</head>"))
+        sitemap = stage / "sitemap.xml"
+        ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
+        ET.register_namespace("",ns)
+        tree = ET.parse(sitemap)
+        entry = ET.SubElement(tree.getroot(), "{"+ns+"}url")
+        ET.SubElement(entry, "{"+ns+"}loc").text = "https://coolcode.ca"+tool["url"]+"summer/"
+        ET.indent(tree)
+        tree.write(sitemap, encoding="utf-8", xml_declaration=True)
         index.write_text(page, encoding="utf-8")
         (stage / ".nojekyll").touch()
         add_tool_navigation(stage)

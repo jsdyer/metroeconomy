@@ -75,6 +75,36 @@ def main():
                 page.locator(".compare button").click()
                 page.locator("#cards h3").filter(has_text="Abbotsford-Mission").wait_for()
                 assert page.locator("#left").input_value()=="933"
+                page.locator("header nav a[href='./summer/']").click()
+                page.locator("#results strong").first.wait_for()
+                page.select_option("#edition","0")
+                page.select_option("#month","08")
+                page.select_option("#year","2026")
+                assert page.locator("#results strong").first.inner_text()=="15.6%"
+                page.click("#prev")
+                assert page.locator("#results strong").first.inner_text()=="16.9%"
+                page.select_option("#a","Alberta")
+                page.select_option("#first","Other students")
+                page.select_option("#month","06")
+                page.select_option("#year","1981")
+                assert "Suppressed" in page.locator("#results").inner_text()
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.locator("#cards button").nth(1).click()
+                assert page.locator("#metric").input_value()=="1"
+                page.reload()
+                page.locator("#results strong").first.wait_for()
+                assert page.locator("#a").input_value()=="Alberta"
+                with page.expect_download() as result:
+                    page.locator("#download").click()
+                assert "Other students" in result.value.path().read_text()
+                for width in [390,1280]:
+                    page.set_viewport_size({"width":width,"height":1050})
+                    page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/summer/")
+                    page.reload()
+                    page.locator("#chart svg").wait_for()
+                    page.evaluate("scrollTo(0,0)")
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    page.screenshot(path=str(screenshots / f"summer{width}.png"))
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: project subpath, city and month change, indicator, sharing, CSV and mobile layout")

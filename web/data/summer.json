@@ -1,0 +1,29 @@
+{
+  "zip": "https://www150.statcan.gc.ca/n1/tbl/csv/14100286-eng.zip",
+  "table": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410028603",
+  "start": 1977,
+  "defaults": [
+    "Canada",
+    "Returning students",
+    "New Brunswick",
+    "Returning students"
+  ],
+  "months": [
+    "05",
+    "06",
+    "07",
+    "08"
+  ],
+  "through": "2026-08",
+  "editions": [
+    {
+      "file": "summer/fe7942bf87607a107dad.json",
+      "captured": "2026-12-24",
+      "through": "2026-08",
+      "start": "1977-05",
+      "sha256": "75498abb494a8f4c77ad14715126d640299abcb34d6b64383278747b20293f27",
+      "download": "https://www150.statcan.gc.ca/n1/tbl/csv/14100286-eng.zip"
+    }
+  ],
+  "checked": "2026-12-24"
+}

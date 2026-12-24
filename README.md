@@ -3,10 +3,27 @@
 Compare the labour markets of two Canadian census metropolitan areas using seven published indicators and five calculations from Statistics Canada’s monthly Labour Force Survey. [Open Metro Economy](https://coolcode.ca/metroeconomy/).
 
 <!-- coolcode:guide -->
-Compare Halifax with Vancouver or Abbotsford–Mission. Select employment minus population growth to see whether employment kept pace with the survey population aged 15 and older. Compare annual growth in employment, population and the labour force, or chart how many people were outside the labour force. Share a comparison or download its monthly values.
+Compare Halifax with Vancouver or Abbotsford–Mission. Select employment minus population growth to see whether employment kept pace with the survey population aged 15 and older. Compare annual growth in employment, population and the labour force, or chart how many people were outside the labour force. In Summer jobs, compare August across years for returning students in Canada and New Brunswick. Check employment and participation alongside unemployment.
 <!-- /coolcode:guide -->
 
 [Browse employment statistics by metro area](https://coolcode.ca/metroeconomy/cities/). The offline Pages build writes a dated HTML result for each qualifying record and lists it in the project sitemap. New records are published with the next successful data build.
+
+## Summer jobs
+
+[Explore student summer employment](https://coolcode.ca/metroeconomy/summer/) for ages 15–24. Choose a month from May through August, two groups and provinces, and one of three rates. The year slider and arrows move through the same month in successive years. The first capture covers 1977 through 2026. Open the values table for standard errors and use the CSV for all three indicators.
+
+[Statistics Canada, table 14-10-0286-03](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410028603) supplies unadjusted single-month rates, all genders combined. Canada excludes the territories. Returning students studied full time in March and planned to return full time in the fall. Other students studied full time in March but were unsure or did not plan to return full time. Full-time students include both groups. The broader all-youth series includes non-students. These populations can overlap. The figures include jobs that started before the summer. They cannot measure the chance of receiving a particular job offer.
+
+The unemployment rate uses the labour force as denominator. Participation and employment rates use the selected population. Each change subtracts the published rate for the same month one year earlier. Suppressed, unreliable and missing cells stay separate from numeric zero. We retain Statistics Canada flags and published standard errors for rates and year-over-year changes. Missing errors remain blank. Smaller samples may produce volatile estimates. Use caution spanning the 2006 processing changes. The survey moved from sex to gender in 2022. No significance test is implied.
+
+The [summer archive index](https://coolcode.ca/metroeconomy/data/summer.json) links to each distinct saved version. A changed historical value creates a new file. Earlier editions remain selectable and their share links stay reproducible. Each edition loads as one public file. Download generation and comparison happen in the browser. The fragment of a comparison URL includes both locations, groups, month, indicator, year and edition.
+
+## Expand or customize
+
+1. Edit the four defaults in the root summer.json to specify the first province, first student group, second province and second group. For example, use `["Alberta","Returning students","Ontario","Non-students"]`. All available locations and groups are selectable regardless of presets. Source URLs, the first year and summer months are configured alongside those choices.
+2. Run `python3 scripts/summer.py` from the root. This streams selected observations from the complete [official ZIP](https://www150.statcan.gc.ca/n1/tbl/csv/14100286-eng.zip) and verifies the schema, history, coverage and quality flags. Run `python3 scripts/summer.py --zip PATH` to replay a local archive without advancing the online check date. A failed check leaves the previous archive intact.
+3. Keep this command after scripts/collect.py in the Friday refresh workflow. Include both web/data/summer.json and web/data/summer/ in the data commit. Verify the summer checked field separately from the metro check timestamp. Keep the existing manual trigger, schedule guard and independent watchdog.
+4. Run the tests and build below, plus `python3 tests/browser_smoke.py` with Chromium and tests/browser-requirements.txt installed. Preview `python3 -m http.server 8000 --directory dist`. Commit the reviewed changes without dist/, verifying both author and committer email for Jeffrey Dyer as 911357+jsdyer@users.noreply.github.com. Push to main, verify Pages at /metroeconomy/summer/ and check the [hub lifecycle](https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/tool-lifecycle.md), including catalogue, guide, sitemap and monitoring.
 
 ## Inspecting a month
 

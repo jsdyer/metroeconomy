@@ -1,0 +1,50 @@
+<!doctype html><html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare summer employment, unemployment and labour force participation among students aged 15–24 in Canada and the provinces.">
+<meta name="referrer" content="no-referrer"><title>Compare summer jobs for students in Canada since 1977 · Metro Economy</title>
+<link rel="canonical" href="https://coolcode.ca/metroeconomy/summer/"><link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head><body>
+<header><div class="wrap">
+<nav><a href="https://coolcode.ca/">CoolCode.ca</a><a href="../">Metro Economy</a><a href="#notes">Sources</a></nav>
+<div class="hero"><div><p class="tag">Labour Force Survey · Ages 15–24</p>
+<h1>Summer jobs</h1><p>How does this summer compare with your parents’ first jobs? Pick a month and compare students across years and provinces.</p>
+<p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p></div>
+<svg width="185" viewBox="0 0 200 145" role="presentation" aria-hidden="true"><circle cx="148" cy="49" r="37" fill="#ffb755"/>
+<path d="M4 116Q24 100 50 116T96 116 142 116 193 116M4 135Q24 119 50 135T96 135 142 135 193 135" stroke="#68c1b6" fill="none" stroke-width="5"/>
+<path d="M17 86H151L127 106H39Z" fill="#f88955"/><path d="M85 2 30 78H85ZM94 24V78H136Z" fill="#fff3ca"/></svg>
+</div></div></header>
+<main class="wrap">
+<p id="loading" role="status">Reading the summer estimates…</p>
+<noscript>Enable JavaScript for the interactive chart. The original tables are linked below.</noscript>
+<div id="tool" hidden>
+<div class="top"><label>Saved edition <select id="edition"></select></label><span id="dates"></span></div>
+<section class="box">
+<div class="choices">
+<fieldset><legend>First group</legend><label>Province or Canada<select id="a"></select></label><label>Student status<select id="first"></select></label></fieldset>
+<fieldset><legend>Second group</legend><label>Province or Canada<select id="b"></select></label><label>Student status<select id="second"></select></label></fieldset>
+</div>
+<div class="menu"><label>Same month each year<select id="month"></select></label><label>Indicator<select id="metric"></select></label>
+<label>Inspect year<select id="year"></select></label></div>
+<h2 id="title"></h2><p id="definition"></p>
+<div id="results" aria-live="polite"></div>
+<div id="chart"></div>
+<div class="slider"><button id="prev" aria-label="Previous summer">←</button><input id="cursor" type="range" min="0" aria-label="Inspect year"><button id="next" aria-label="Next summer">→</button></div>
+<p class="small">Select a point on the chart or move the slider. Each line follows one group. Gaps mark unavailable estimates. Changes are in percentage points (pp).</p>
+</section>
+<section><h2 id="context"></h2><p>A lower unemployment rate can reflect fewer people seeking work. Check how many in the group had jobs and how many were in the labour force.</p>
+<div id="cards"></div>
+<p class="small" id="se"></p>
+<details><summary>See the full history and standard errors</summary><div class="scroll" tabindex="0"><table><thead><tr><th>Year</th><th>Group</th><th>Rate</th><th>SE (pp)</th><th>Change (pp)</th><th>SE of change (pp)</th></tr></thead><tbody id="history"></tbody></table></div></details>
+<div class="top"><button id="download">Download both groups</button><a href="./" id="share">Link to this comparison</a></div>
+</section></div>
+<section id="notes"><h2>Who counts as a returning student?</h2>
+<p>Returning students attended school full time in March and planned to return full time in the fall. Other students attended full time in March and either did not plan to return full time or were unsure. The full-time student group includes both. These categories overlap, so avoid adding them. The combined group includes non-students.</p>
+<p>The Labour Force Survey asks about student status from May through August. Each estimate covers one month, with no seasonal adjustment. It includes jobs that began before summer. It cannot tell us how many people applied for a job or received an offer. Canada excludes the territories. <a href="../">Metro Economy’s city figures</a> cover ages 15 and older using seasonally adjusted three-month averages.</p>
+<details><summary>Uncertainty and changes in reporting</summary>
+<p>These survey estimates can vary from sample to sample, particularly for small groups. SE means standard error. The table shows the published SE for each rate and for the year-over-year change when available. These statistics reflect average survey errors. A difference alone cannot establish statistical significance.</p>
+<p>A dash means unavailable. Suppressed values stay hidden. An E flag calls for caution. A revised value carries r and a preliminary value carries p when the publisher supplies the flag. Historical comparisons spanning 2006 need care because of survey processing changes. The questionnaire moved from sex to gender in 2022. This comparison uses all genders together.</p></details>
+<p><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410028603">Statistics Canada table 14-10-0286-03</a> · <a href="https://www150.statcan.gc.ca/n1/tbl/csv/14100286-eng.zip">Complete ZIP</a> · <a href="../data/summer.json">Archive index</a> · <a href="https://www.statcan.gc.ca/en/reference/licence">Statistics Canada Open Licence</a>.</p>
+<p class="small">The browser loads a public edition file. Comparisons and CSV creation stay on your device. The link includes the selected groups, edition, month, indicator and year. Source links visit the publisher.</p></section>
+<footer>By Jeffrey Dyer · <a href="https://github.com/jsdyer/metroeconomy">Source code</a> · <a href="https://coolcode.ca/report/?tool=metroeconomy">Report an issue</a></footer>
+</main></body></html>

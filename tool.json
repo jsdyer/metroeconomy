@@ -1,7 +1,7 @@
 {
   "id": "metroeconomy",
   "title": "Metro Economy",
-  "description": "Compare employment and unemployment across Canadian metropolitan areas and see how their labour markets changed.",
+  "description": "Compare Canadian metro labour markets. Explore summer jobs for ages 15–24 by province, year and student status.",
   "category": "money",
   "tags": [
     "Statistics Canada",
@@ -10,7 +10,11 @@
     "employment",
     "unemployment",
     "Halifax",
-    "Vancouver"
+    "Vancouver",
+    "summer jobs",
+    "students",
+    "youth",
+    "participation rate"
   ],
   "icon": "chart-candlestick",
   "url": "/metroeconomy/",
@@ -19,7 +23,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Statistics Canada’s Labour Force Survey provides monthly, seasonally adjusted three-month averages for seven labour market indicators.",
+    "detail": "Statistics Canada provides adjusted three-month metro averages and separate unadjusted May–August rates by province and student status.",
     "cadence": "Weekly",
     "probes": [
       {
@@ -43,6 +47,13 @@
         ],
         "end_path": [
           "through"
+        ]
+      },
+      {
+        "label": "Student series checked",
+        "url": "https://coolcode.ca/metroeconomy/data/summer.json",
+        "path": [
+          "checked"
         ]
       }
     ]
